@@ -1,52 +1,159 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    DataResourceFrictionlessData: 
-      $ref: "https://smart-data-models.github.io/dataModel.FrictionlessData/DataResourceFrictionlessData/model.yaml#/DataResourceFrictionlessData"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.FrictionlessData/DataResourceFrictionlessData/swagger.yaml
 info:
-  description:  |
-    Data Resource.Converted for Smart Data Models initiative from original frictionless data
   title: DataResourceFrictionlessData
-  version: "0.0.3"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - DataResourceFrictionlessData
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.FrictionlessData/DataResourceFrictionlessData/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.FrictionlessData/DataResourceFrictionlessData/examples/example-normalized.jsonld"
+  description: Data Resource.Converted for Smart Data Models initiative from original frictionless data
+  version: 0.0.3
+externalDocs:
+  description: DataResourceFrictionlessData data model
+  url: https://github.com/smart-data-models/dataModel.FrictionlessData/tree/master/DataResourceFrictionlessData
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getDataResourceFrictionlessDataEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - DataResourceFrictionlessData
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/DataResourceFrictionlessData'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.FrictionlessData/DataResourceFrictionlessData/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:dataresource:AECS:1234
+                    type: DataResourceFrictionlessData
+                    bytes: 2082
+                    data:
+                    - {}
+                    - {}
+                    description: My favourite data about the solar system.
+                    encoding: utf-8
+                    format: csv
+                    hash: SHA256:5262f12512590031bbcc9a430452bfd75c2791ad6771320bb4b5728bfb78c4d0
+                    homepage: https://smartdatamodels.org
+                    licenses:
+                    - name: CC-BY
+                      title: creative commons attribution
+                      path: https://creativecommons.org/licenses/by/4.0/deed.en
+                    - name: odc-pddl-1.0
+                      path: http://opendatacommons.org/licenses/pddl/
+                      title: Open Data Commons Public Domain Dedication and License v1.0
+                    mediatype: text/csv
+                    name: solar-system
+                    path:
+                    - http://example.com/solar-system.csv
+                    profile: tabular-data-package
+                    schema: {}
+                    sources:
+                    - title: Venus
+                      path: https://smartdatamodels.org/venus
+                      email: venus@smartdatamodels.org
+                    - title: Jupiter
+                      path: https://smartdatamodels.org/jupiter
+                      email: jupiter@smartdatamodels.org
+                    title: The Solar System
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.FrictionlessData/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.FrictionlessData/DataResourceFrictionlessData/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:dataresource:AECS:1234
+                    type: DataResourceFrictionlessData
+                    bytes:
+                      type: Property
+                      value: 2082
+                    data:
+                      type: Property
+                      value:
+                      - {}
+                      - {}
+                    description:
+                      type: Property
+                      value: My favourite data about the solar system.
+                    encoding:
+                      type: Property
+                      value: utf-8
+                    format:
+                      type: Property
+                      value: csv
+                    hash:
+                      type: Property
+                      value: SHA256:5262f12512590031bbcc9a430452bfd75c2791ad6771320bb4b5728bfb78c4d0
+                    homepage:
+                      type: Property
+                      value: https://smartdatamodels.org
+                    licenses:
+                      type: Property
+                      value:
+                      - name: CC-BY
+                        title: creative commons attribution
+                        path: https://creativecommons.org/licenses/by/4.0/deed.en
+                      - name: odc-pddl-1.0
+                        path: http://opendatacommons.org/licenses/pddl/
+                        title: Open Data Commons Public Domain Dedication and License v1.0
+                    mediatype:
+                      type: Property
+                      value: text/csv
+                    name:
+                      type: Property
+                      value: solar-system
+                    path:
+                      type: Property
+                      value:
+                      - http://example.com/solar-system.csv
+                    profile:
+                      type: Property
+                      value: tabular-data-package
+                    schema:
+                      type: Property
+                      value: {}
+                    sources:
+                      type: Property
+                      value:
+                      - title: Venus
+                        path: https://smartdatamodels.org/venus
+                        email: venus@smartdatamodels.org
+                      - title: Jupiter
+                        path: https://smartdatamodels.org/jupiter
+                        email: jupiter@smartdatamodels.org
+                    title:
+                      type: Property
+                      value: The Solar System
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.FrictionlessData/master/context.jsonld
+components:
+  schemas:
+    DataResourceFrictionlessData:
+      $ref: https://smart-data-models.github.io/dataModel.FrictionlessData/DataResourceFrictionlessData/model.yaml#/DataResourceFrictionlessData

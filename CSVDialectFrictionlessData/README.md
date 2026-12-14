@@ -9,7 +9,7 @@ The CSV dialect descriptor.Converted for Smart Data Models initiative from origi
 This data model comes from the original frictionless data that can be found at https://frictionlessdata.io/
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.FrictionlessData/CSVDialectFrictionlessData/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.FrictionlessData/CSVDialectFrictionlessData/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.FrictionlessData/blob/master/CSVDialectFrictionlessData/doc/spec.md)
 

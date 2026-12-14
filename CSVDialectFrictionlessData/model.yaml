@@ -7,12 +7,12 @@ CSVDialectFrictionlessData:
       x-ngsi:
         type: Property
     caseSensitiveHeader:
-      description: 'Case Sensitive Header. Use of case in source CSV files is not always an intentional decision. For example, should ''CAT'' and ''Cat'' be considered to have the same meaning. Specifies if the case of headers is meaningful'
+      description: Case Sensitive Header. Use of case in source CSV files is not always an intentional decision. For example, should 'CAT' and 'Cat' be considered to have the same meaning. Specifies if the case of headers is meaningful
       type: boolean
       x-ngsi:
         type: Property
     commentChar:
-      description: 'Comment Character. Specifies that any row beginning with this one-character string, without preceding whitespace, causes the entire line to be ignored'
+      description: Comment Character. Specifies that any row beginning with this one-character string, without preceding whitespace, causes the entire line to be ignored
       type: string
       x-ngsi:
         type: Property
@@ -49,7 +49,7 @@ CSVDialectFrictionlessData:
       x-ngsi:
         type: Property
     doubleQuote:
-      description: 'Double Quote. If Double Quote is set to true, two consecutive quotes must be interpreted as one. Specifies the handling of quotes inside fields'
+      description: Double Quote. If Double Quote is set to true, two consecutive quotes must be interpreted as one. Specifies the handling of quotes inside fields
       type: boolean
       x-ngsi:
         type: Property
@@ -59,7 +59,7 @@ CSVDialectFrictionlessData:
       x-ngsi:
         type: Property
     header:
-      description: 'Header. Specifies if the file includes a header row, always as the first row in the file'
+      description: Header. Specifies if the file includes a header row, always as the first row in the file
       type: boolean
       x-ngsi:
         type: Property
@@ -79,7 +79,7 @@ CSVDialectFrictionlessData:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     lineTerminator:
       description: Line Terminator. Specifies the character sequence that must be used to terminate rows
       type: string
@@ -91,7 +91,7 @@ CSVDialectFrictionlessData:
       x-ngsi:
         type: Property
     nullSequence:
-      description: 'Null Sequence. Specifies the null sequence, for example, \ and then ''N'''
+      description: Null Sequence. Specifies the null sequence, for example, \ and then 'N'
       type: string
       x-ngsi:
         type: Property
@@ -113,7 +113,7 @@ CSVDialectFrictionlessData:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Property
@@ -135,12 +135,12 @@ CSVDialectFrictionlessData:
       x-ngsi:
         type: Property
     skipInitialSpace:
-      description: 'Skip Initial Space. Specifies the interpretation of whitespace immediately following a delimiter. If false, whitespace immediately after a delimiter should be treated as part of the subsequent field'
+      description: Skip Initial Space. Specifies the interpretation of whitespace immediately following a delimiter. If false, whitespace immediately after a delimiter should be treated as part of the subsequent field
       type: boolean
       x-ngsi:
         type: Property
     source:
-      description: 'A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object'
+      description: A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object
       type: string
       x-ngsi:
         type: Property
@@ -157,9 +157,9 @@ CSVDialectFrictionlessData:
     - doubleQuote
     - type
   type: object
-  x-derived-from: ""
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2022 Contributors to Smart Data Models Program'
+  x-derived-from: ''
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.FrictionlessData/blob/master/CSVDialectFrictionlessData/LICENSE.md
-  x-model-schema: ""
+  x-model-schema: https://smart-data-models.github.io/dataModel.FrictionlessData/CSVDialectFrictionlessData/schema.json
   x-model-tags: SDG
   x-version: 0.0.2
