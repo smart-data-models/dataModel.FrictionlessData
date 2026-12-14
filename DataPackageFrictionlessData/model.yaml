@@ -9,7 +9,7 @@ DataPackageFrictionlessData:
       x-ngsi:
         type: Property
     created:
-      description: "Created. The datetime must conform to the string formats for datetime as described in [RFC3339](https://tools.ietf.org/html/rfc3339#section-5.6). The datetime on which this descriptor was created"
+      description: Created. The datetime must conform to the string formats for datetime as described in [RFC3339](https://tools.ietf.org/html/rfc3339#section-5.6). The datetime on which this descriptor was created
       type: string
       x-ngsi:
         type: Property
@@ -24,7 +24,7 @@ DataPackageFrictionlessData:
       x-ngsi:
         type: Property
     id:
-      description: 'ID. A common usage pattern for Data Packages is as a packaging format within the bounds of a system or platform. In these cases, a unique identifier for a package is desired for common data handling workflows, such as updating an existing package. While at the level of the specification, global uniqueness cannot be validated, consumers using the `id` property `MUST` ensure identifiers are globally unique. A property reserved for globally unique identifiers. Examples of identifiers that are unique include UUIDs and DOIs'
+      description: ID. A common usage pattern for Data Packages is as a packaging format within the bounds of a system or platform. In these cases, a unique identifier for a package is desired for common data handling workflows, such as updating an existing package. While at the level of the specification, global uniqueness cannot be validated, consumers using the `id` property `MUST` ensure identifiers are globally unique. A property reserved for globally unique identifiers. Examples of identifiers that are unique include UUIDs and DOIs
       type: string
       x-ngsi:
         type: Property
@@ -46,13 +46,13 @@ DataPackageFrictionlessData:
         description: A license for this descriptor
         properties:
           name:
-            description: 'MUST be an Open Definition license identifier, see http://licenses.opendefinition.org/'
+            description: MUST be an Open Definition license identifier, see http://licenses.opendefinition.org/
             pattern: ^([-a-zA-Z0-9._])+$
             type: string
             x-ngsi:
               type: Property
           path:
-            description: 'A fully qualified URL, or a POSIX file path'
+            description: A fully qualified URL, or a POSIX file path
             pattern: ^(?=^[^./~])(^((?!\.{2}).)*$).*$
             type: string
             x-ngsi:
@@ -69,28 +69,28 @@ DataPackageFrictionlessData:
       x-ngsi:
         type: Property
     name:
-      description: 'Name. This is ideally a url-usable and human-readable name. Name `SHOULD` be invariant, meaning it `SHOULD NOT` change when its parent descriptor is updated. An identifier string. Lower case characters with `.`, `_`, `-` and `/` are allowed'
+      description: Name. This is ideally a url-usable and human-readable name. Name `SHOULD` be invariant, meaning it `SHOULD NOT` change when its parent descriptor is updated. An identifier string. Lower case characters with `.`, `_`, `-` and `/` are allowed
       type: string
       x-ngsi:
         type: Property
     profile:
-      description: 'Profile. Every Package and Resource descriptor has a profile. The default profile, if none is declared, is `data-package` for Package and `data-resource` for Resource. The profile of this descriptor'
+      description: Profile. Every Package and Resource descriptor has a profile. The default profile, if none is declared, is `data-package` for Package and `data-resource` for Resource. The profile of this descriptor
       type: string
       x-ngsi:
         type: Property
     resources:
-      description: 'Data Resources. An `array` of Data Resource objects, each compliant with the [Data Resource](/data-resource/) specification'
+      description: Data Resources. An `array` of Data Resource objects, each compliant with the [Data Resource](/data-resource/) specification
       items:
         description: A license for this descriptor
         properties:
           name:
-            description: 'MUST be an Open Definition license identifier, see http://licenses.opendefinition.org/'
+            description: MUST be an Open Definition license identifier, see http://licenses.opendefinition.org/
             pattern: ^([-a-zA-Z0-9._])+$
             type: string
             x-ngsi:
               type: Property
           path:
-            description: 'A fully qualified URL, or a POSIX file path'
+            description: A fully qualified URL, or a POSIX file path
             pattern: ^(?=^[^./~])(^((?!\.{2}).)*$).*$
             type: string
             x-ngsi:
@@ -119,7 +119,7 @@ DataPackageFrictionlessData:
             x-ngsi:
               type: Property
           path:
-            description: 'A fully qualified URL, or a POSIX file path'
+            description: A fully qualified URL, or a POSIX file path
             pattern: ^(?=^[^./~])(^((?!\.{2}).)*$).*$
             type: string
             x-ngsi:
@@ -154,8 +154,8 @@ DataPackageFrictionlessData:
     - type
     - resources
   type: object
-  x-derived-from: ""
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2022 Contributors to Smart Data Models Program'
+  x-derived-from: ''
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.FrictionlessData/blob/master/DataPackageFrictionlessData/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.FrictionlessData/DataPackageFrictionlessData/schema.json
   x-model-tags: SDG

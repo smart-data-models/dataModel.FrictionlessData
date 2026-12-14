@@ -1,52 +1,89 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    TableSchemaFrictionlessData: 
-      $ref: "https://smart-data-models.github.io/dataModel.FrictionlessData/TableSchemaFrictionlessData/model.yaml#/TableSchemaFrictionlessData"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.FrictionlessData/TableSchemaFrictionlessData/swagger.yaml
 info:
-  description:  |
-    A Table Schema for this resource, compliant with the Table Schema specification. Converted for Smart Data Models initiative from original frictionless data
   title: TableSchemaFrictionlessData
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - TableSchemaFrictionlessData
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.FrictionlessData/TableSchemaFrictionlessData/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.FrictionlessData/TableSchemaFrictionlessData/examples/example-normalized.jsonld"
+  description: A Table Schema for this resource, compliant with the Table Schema specification. Converted for Smart Data Models initiative from original frictionless data
+  version: 0.0.2
+externalDocs:
+  description: TableSchemaFrictionlessData data model
+  url: https://github.com/smart-data-models/dataModel.FrictionlessData/tree/master/TableSchemaFrictionlessData
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTableSchemaFrictionlessDataEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - TableSchemaFrictionlessData
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/TableSchemaFrictionlessData'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.FrictionlessData/TableSchemaFrictionlessData/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TableSchemaFrictionlessData:XVFE:0034
+                    type: TableSchemaFrictionlessData
+                    fields:
+                    - name: first_name
+                      type: string
+                      constraints:
+                        required: true
+                    - name: age
+                      type: integer
+                    primaryKey:
+                    - name
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.FrictionlessData/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.FrictionlessData/TableSchemaFrictionlessData/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TableSchemaFrictionlessData:XVFE:0034
+                    type: TableSchemaFrictionlessData
+                    fields:
+                      type: Property
+                      value:
+                      - name: first_name
+                        type: string
+                        constraints:
+                          required: true
+                      - name: age
+                        type: integer
+                    primaryKey:
+                      type: Property
+                      value:
+                      - name
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.FrictionlessData/master/context.jsonld
+components:
+  schemas:
+    TableSchemaFrictionlessData:
+      $ref: https://smart-data-models.github.io/dataModel.FrictionlessData/TableSchemaFrictionlessData/model.yaml#/TableSchemaFrictionlessData
