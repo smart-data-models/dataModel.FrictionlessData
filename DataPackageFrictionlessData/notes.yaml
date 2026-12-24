@@ -1,6 +1,46 @@
 notesHeader:
   This data model comes from the original frictionless data that can be found at https://frictionlessdata.io/. There are a couple of changes. 1) id and type has been made compulsory 2)structure of the json schema has been adapted to the official format of the Smart Data Models. See contribution manual [https://bit.ly/contribution_manual](https://bit.ly/contribution_manual)
-notesMiddle:
+notesMiddle: |
+  #### Importing a published Data Package
+
+  A Frictionless Data Package descriptor may omit the NGSI entity fields
+  `id` and `type`. To use it with this model, supply a unique entity ID
+  and the `DataPackageFrictionlessData` type. If the entity is stored
+  separately from its descriptor, resolve relative resource paths against
+  the descriptor's URL so that they still identify the original files.
+
+  The [Helsinki bicycle counter coverage example](https://spreadsheettoapp.ai/case-studies/helsinki-cycle-coverage#reproduce)
+  provides a CC BY 4.0 Data Package adapted from a City of Helsinki workbook.
+  The descriptor uses a relative `daily.csv` path. This example retains
+  the original field schema, licence and source information.
+
+  ```python
+  import json
+  from urllib.parse import urljoin
+  from urllib.request import urlopen
+
+  descriptor_url = (
+      "https://spreadsheettoapp.ai/examples/helsinki-cycle-coverage/datapackage.json"
+  )
+  with urlopen(descriptor_url, timeout=15) as response:
+      descriptor = json.load(response)
+
+  entity = {
+      **descriptor,
+      "id": "urn:ngsi-ld:DataPackageFrictionlessData:helsinki-counter-coverage-2026-may-june",
+      "type": "DataPackageFrictionlessData",
+      "resources": [
+          {**resource, "path": urljoin(descriptor_url, resource["path"])}
+          for resource in descriptor["resources"]
+      ],
+  }
+  ```
+
+  Validate the entity against this model's JSON Schema. Validate the
+  resource separately with a Frictionless validator to check its Table
+  Schema and primary key. In the example, a blank daily total for the east
+  side of Pitkäsilta on 12 June and a recorded zero for the west side both
+  survive validation as different values.
 
 notesFooter:
 
